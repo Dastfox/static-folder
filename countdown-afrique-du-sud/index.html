@@ -3,148 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1033">
 <title>Cap sur l'Afrique du Sud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --green: #007749; --gold: #FFB81C; --red: #E03C31;
-    --blue: #001489; --black: #111; --white: #fdfaf3;
+    --blue: #1d3fd6; --white: #fdfaf3;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Outfit", system-ui, sans-serif;
     color: var(--white);
-    background: linear-gradient(180deg, #2a1a4a 0%, #b4462e 45%, #f2a23a 70%, #f7d27a 100%);
-    min-height: 100vh; overflow-x: hidden; position: relative;
+    background: linear-gradient(180deg, #140b2e 0%, #3b1f4f 22%, #8e3b3a 48%, #d9752f 68%, #f4b54a 84%, #f7d98c 100%) fixed;
+    min-height: 100vh; overflow-x: hidden;
   }
-  /* Soleil levant */
+  /* Étoiles */
+  .stars { position: fixed; inset: 0 0 55% 0; pointer-events: none; }
+  .stars i {
+    position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite alternate; opacity: .2;
+  }
+  @keyframes twinkle { to { opacity: .9 } }
+  /* Soleil */
   .sun {
-    position: fixed; left: 50%; bottom: 18vh; width: 46vmin; height: 46vmin;
-    transform: translateX(-50%); border-radius: 50%;
-    background: radial-gradient(circle, #fff3c4 0%, #ffd166 40%, rgba(255,184,28,0) 70%);
-    animation: rise 6s ease-out both, glow 5s ease-in-out 6s infinite alternate;
+    position: fixed; left: 50%; bottom: 16vh; width: 60vmin; height: 60vmin; border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, #fff6d6 0%, #ffd77a 28%, rgba(255,184,28,.35) 48%, rgba(255,184,28,0) 70%);
+    animation: rise 5s ease-out both;
   }
-  @keyframes rise { from { transform: translate(-50%, 30vh); opacity: .3 } to { transform: translate(-50%, 0); opacity: 1 } }
-  @keyframes glow { to { filter: brightness(1.15) } }
-  /* Savane */
-  .savanna { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 34vh; }
-  /* Bande drapeau */
-  .flag-band { position: fixed; top: 0; left: 0; right: 0; height: 10px; display: flex; z-index: 3; }
-  .flag-band span { flex: 1; }
+  @keyframes rise { from { transform: translate(-50%, 25vh); opacity: 0 } }
+  /* Oiseaux */
+  .birds { position: fixed; top: 30vh; left: -10vw; width: 70px; opacity: .7; animation: fly 38s linear infinite; }
+  .birds.b2 { top: 36vh; width: 46px; animation-duration: 52s; animation-delay: -20s; }
+  @keyframes fly { to { transform: translateX(125vw) translateY(-6vh) } }
+  .savanna { position: fixed; left: 0; bottom: 0; width: 100%; height: 36vh; }
+  .grass { transform-origin: bottom; animation: sway 4s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: skewX(-3deg) } to { transform: skewX(3deg) } }
+  .flag {
+    position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 5;
+    background: linear-gradient(90deg, var(--red) 0 25%, var(--green) 25% 50%, var(--gold) 50% 75%, var(--blue) 75%);
+  }
+
   main {
     position: relative; z-index: 2; min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-    padding: 9vh 16px 36vh; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 11vh 18px 40vh; text-align: center;
   }
-  .hello { font-size: .95rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-  h1 { font-size: clamp(2rem, 7vw, 4.2rem); font-weight: 800; margin: .3em 0 .2em; text-shadow: 0 3px 18px rgba(0,0,0,.45); }
-  h1 em { font-style: normal; color: var(--gold); }
-  .target { font-size: 1.05rem; opacity: .9; margin-bottom: 2.2em; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-  .clock { display: flex; gap: clamp(8px, 2.5vw, 22px); flex-wrap: wrap; justify-content: center; }
+  .kicker {
+    font-size: .8rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+    color: rgba(255,255,255,.65);
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 800;
+    font-size: clamp(2.4rem, 10vw, 5rem); line-height: 1.02; margin: .25em 0 .35em;
+    text-shadow: 0 4px 30px rgba(0,0,0,.35);
+  }
+  h1 span {
+    background: linear-gradient(90deg, #ffd36b, var(--gold), #ff9a3c);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .date {
+    display: inline-flex; align-items: center; gap: .6em;
+    padding: .55em 1.1em; border-radius: 99px; font-weight: 300; font-size: .98rem;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .date b { font-weight: 500; }
+
+  .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(560px, 100%); margin-top: 2.6em; }
   .unit {
-    width: clamp(74px, 19vw, 140px); padding: 18px 6px 14px; border-radius: 16px;
-    background: rgba(17,17,17,.55); backdrop-filter: blur(6px);
-    border-bottom: 5px solid var(--c); box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    position: relative; padding: 18px 4px 14px; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(20,8,30,.25);
+  }
+  .unit::after {
+    content: ""; position: absolute; left: 22%; right: 22%; bottom: 0; height: 3px;
+    border-radius: 3px 3px 0 0; background: var(--c);
   }
   .unit:nth-child(1) { --c: var(--green); }
   .unit:nth-child(2) { --c: var(--gold); }
   .unit:nth-child(3) { --c: var(--red); }
   .unit:nth-child(4) { --c: var(--blue); }
-  .num { display: block; font-size: clamp(2rem, 8vw, 3.8rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-  .lbl { display: block; margin-top: 8px; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
-  .progress { width: min(560px, 90vw); height: 8px; margin-top: 2.4em; border-radius: 99px; background: rgba(0,0,0,.35); overflow: hidden; }
-  .progress div { height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--gold), var(--red)); transition: width 1s linear; }
-  .done { display: none; font-size: clamp(1.6rem, 6vw, 3rem); font-weight: 800; color: var(--gold); text-shadow: 0 3px 18px rgba(0,0,0,.5); }
-  body.arrived .clock, body.arrived .progress { display: none; }
+  .num {
+    display: block; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+    font-size: clamp(1.9rem, 9vw, 3.6rem);
+  }
+  .lbl {
+    display: block; margin-top: 8px; font-size: clamp(.58rem, 2.6vw, .78rem);
+    letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7);
+    white-space: nowrap;
+  }
+
+  .trip { width: min(560px, 100%); margin-top: 2em; }
+  .track { position: relative; height: 6px; border-radius: 99px; background: rgba(0,0,0,.25); }
+  .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--gold), var(--red)); }
+  .plane { position: absolute; top: 50%; left: 0; transform: translate(-50%, -55%); font-size: 1.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+  .ends { display: flex; justify-content: space-between; margin-top: .7em; font-size: .78rem; color: rgba(255,255,255,.75); }
+
+  .done { display: none; margin-top: 2em; font-family: "Fraunces", serif; font-size: clamp(1.8rem, 7vw, 3rem); color: #ffd36b; }
+  body.arrived .clock, body.arrived .trip { display: none; }
   body.arrived .done { display: block; }
-  .live { width: min(720px, 94vw); margin-top: 3em; }
-  .live h2 { font-size: 1rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: .8em; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 6px; animation: blink 1.4s infinite; }
-  @keyframes blink { 50% { opacity: .2 } }
-  .frame { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; border: 3px solid var(--gold); box-shadow: 0 12px 40px rgba(0,0,0,.45); background: #111; }
+
+  .live { width: min(720px, 100%); margin-top: 3.4em; }
+  .live h2 {
+    display: flex; align-items: center; justify-content: center; gap: .6em;
+    font-size: .78rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 1em;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(224,60,49,.7); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(224,60,49,0) } 100% { box-shadow: 0 0 0 0 rgba(224,60,49,0) } }
+  .frame {
+    position: relative; aspect-ratio: 16/9; border-radius: 22px; overflow: hidden; background: #120a0a;
+    border: 1px solid rgba(255,255,255,.25); box-shadow: 0 20px 50px rgba(30,10,10,.45);
+  }
   .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .cap { font-size: .8rem; margin-top: .7em; opacity: .9; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
-  .cap a { color: var(--gold); }
-  footer { position: fixed; bottom: 8px; width: 100%; text-align: center; z-index: 3; font-size: .75rem; opacity: .6; color: #f7d27a; }
+  .cap { font-size: .78rem; margin-top: .9em; color: rgba(255,255,255,.85); }
+  .cap a { color: #fff; text-decoration-color: var(--gold); text-underline-offset: 3px; }
 </style>
 </head>
 <body>
-  <div class="flag-band">
-    <span style="background:var(--red)"></span><span style="background:var(--white)"></span>
-    <span style="background:var(--green)"></span><span style="background:var(--gold)"></span>
-    <span style="background:var(--black)"></span><span style="background:var(--blue)"></span>
-  </div>
+  <div class="flag"></div>
+  <div class="stars" id="stars"></div>
   <div class="sun"></div>
+  <svg class="birds" viewBox="0 0 70 24" aria-hidden="true"><g fill="none" stroke="#2a1420" stroke-width="2" stroke-linecap="round"><path d="M2 10 q6-6 12 0 q6-6 12 0"/><path d="M34 18 q4-4 8 0 q4-4 8 0"/><path d="M48 6 q3-3 6 0 q3-3 6 0"/></g></svg>
+  <svg class="birds b2" viewBox="0 0 70 24" aria-hidden="true"><g fill="none" stroke="#2a1420" stroke-width="2.4" stroke-linecap="round"><path d="M2 12 q7-7 14 0 q7-7 14 0"/><path d="M38 6 q5-5 10 0 q5-5 10 0"/></g></svg>
 
   <main>
-    <p class="hello">Sawubona · Molo · Goeiemôre</p>
-    <h1>Cap sur l'<em>Afrique du Sud</em></h1>
-    <p class="target">Départ le jeudi 5 mars 2027 à 6h00</p>
+    <p class="kicker">Prochaine aventure</p>
+    <h1>Cap sur<br><span>l'Afrique du Sud</span></h1>
+    <p class="date">✈︎ <span>Jeudi <b>5 mars 2027</b> · 6h00 <small>(Paris)</small></span></p>
 
     <div class="clock">
       <div class="unit"><span class="num" id="d">--</span><span class="lbl">jours</span></div>
       <div class="unit"><span class="num" id="h">--</span><span class="lbl">heures</span></div>
-      <div class="unit"><span class="num" id="m">--</span><span class="lbl">minutes</span></div>
-      <div class="unit"><span class="num" id="s">--</span><span class="lbl">secondes</span></div>
+      <div class="unit"><span class="num" id="m">--</span><span class="lbl">min</span></div>
+      <div class="unit"><span class="num" id="s">--</span><span class="lbl">sec</span></div>
     </div>
-    <div class="progress"><div id="bar"></div></div>
-    <p class="done">C'est le grand jour ! Lekker reis 🌍</p>
+
+    <div class="trip">
+      <div class="track"><div class="fill" id="fill"></div><svg class="plane" id="plane" viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+      <div class="ends"><span>Toulouse</span><span id="pct"></span><span>Afrique du Sud</span></div>
+    </div>
+
+    <p class="done">C'est le grand jour ! Bon voyage 🌍</p>
 
     <section class="live">
       <h2><span class="dot"></span> En direct de la savane</h2>
       <div class="frame">
         <iframe src="https://www.youtube-nocookie.com/embed/QGvjAPzImR8?autoplay=1&mute=1&playsinline=1"
-          title="Africam – point d'eau Naledi Cat-Eye, Balule (près du Kruger)" loading="lazy"
+          title="Africam – point d'eau Naledi Cat-Eye, Balule"
           allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <p class="cap">Point d'eau Naledi Cat-Eye, réserve de Balule, près du Kruger · flux Africam ·
-        <a href="https://africam.com/" target="_blank" rel="noopener">autres caméras</a></p>
+      <p class="cap">Point d'eau de Balule, aux portes du Kruger · <a href="https://africam.com/" target="_blank" rel="noopener">autres caméras Africam</a></p>
     </section>
   </main>
 
-  <!-- Savane : collines, acacias, girafe, éléphant -->
-  <svg class="savanna" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 210 Q200 150 420 195 T820 180 T1200 200 V340 H0Z" fill="#5a2b1c" opacity=".55"/>
-    <path d="M0 250 Q260 205 520 240 T1000 230 T1200 245 V340 H0Z" fill="#2b140c"/>
-    <g fill="#1a0c07">
-      <!-- acacia gauche -->
-      <rect x="150" y="150" width="9" height="100"/>
-      <path d="M154 165 L120 130 M154 170 L190 128" stroke="#1a0c07" stroke-width="7"/>
-      <ellipse cx="155" cy="125" rx="95" ry="20"/>
-      <!-- acacia droit -->
-      <rect x="985" y="170" width="7" height="75"/>
-      <path d="M988 180 L960 152 M988 184 L1018 150" stroke="#1a0c07" stroke-width="5"/>
-      <ellipse cx="989" cy="148" rx="70" ry="15"/>
-      <!-- girafe -->
-      <path d="M640 245 L644 200 L636 198 L640 175 L700 172 L706 200 L712 245 L704 245 L698 205 L652 205 L648 245Z"/>
-      <path d="M696 178 L722 105 L732 102 L744 108 L740 114 L730 112 L708 180Z"/>
-      <rect x="727" y="94" width="3" height="10"/><rect x="733" y="95" width="3" height="9"/>
-      <!-- éléphant -->
-      <path d="M380 248 L382 215 Q370 190 395 178 Q440 165 478 182 Q498 190 500 215 L502 248 L488 248 L486 222 L470 222 L468 248 L452 248 L452 225 L412 225 L410 248 L396 248 L396 222 Z"/>
-      <path d="M496 192 Q520 200 516 238 L508 240 Q510 210 492 205Z"/>
+  <svg class="savanna" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- collines lointaines + acacias lointains -->
+    <path d="M0 160 Q150 110 330 150 T700 130 T1200 150 V320 H0Z" fill="#9c4a2a" opacity=".35"/>
+    <g fill="#6b2d1a" opacity=".55">
+      <rect x="560" y="118" width="3" height="26"/><path d="M528 120 Q561 108 596 120 Q561 125 528 120Z"/>
+      <rect x="860" y="122" width="3" height="22"/><path d="M834 124 Q861 113 890 124 Q861 129 834 124Z"/>
+      <rect x="300" y="130" width="2.5" height="20"/><path d="M278 131 Q301 122 326 131 Q301 135 278 131Z"/>
     </g>
+    <!-- troupeau de zèbres/gnous au loin -->
+    <g fill="#4a1f12" opacity=".6">
+      <path d="M610 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/><path d="M640 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/><path d="M665 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/><path d="M700 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/><path d="M728 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/><path d="M752 160 h14 l2 -6 h5 l1 3 -3 3 v8 h-2 v-6 h-14 v6 h-2z"/>
+    </g>
+    <path d="M0 200 Q160 165 360 190 T760 180 T1200 195 V320 H0Z" fill="#5a2616" opacity=".7"/>
+    <path d="M0 235 Q240 200 520 228 T1000 218 T1200 232 V320 H0Z" fill="#2a130b"/>
+    <g fill="#1a0b06">
+      <!-- grand acacia -->
+      <rect x="160" y="128" width="9" height="105"/>
+      <path d="M164 148 L126 112 M164 154 L204 108 M164 140 L150 118" stroke="#1a0b06" stroke-width="6"/>
+      <path d="M50 108 Q165 72 285 108 Q165 122 50 108Z"/>
+      <path d="M90 100 Q170 80 250 100 Q170 106 90 100Z"/>
+      <!-- acacia droit -->
+      <rect x="1040" y="150" width="7" height="78"/>
+      <path d="M1043 162 L1014 134 M1043 166 L1074 132" stroke="#1a0b06" stroke-width="4.5"/>
+      <path d="M962 134 Q1043 106 1124 134 Q1043 144 962 134Z"/>
+      <!-- girafe -->
+      <path d="M700 226 l3-34 -3-12 q2-10 18-10 h30 q12 0 14 10 l-2 12 3 34 h-6 l-4-30 h-38 l-4 30z"/>
+      <path d="M754 173 l20-66 q2-6 8-6 l10 3 q4 2 2 6 l-8 2 -16 64z"/>
+      <path d="M780 99 v-8 M786 100 v-8" stroke="#1a0b06" stroke-width="2.5"/>
+      <!-- girafon -->
+      <path d="M812 228 l2-20 -2-7 q1-6 11-6 h17 q7 0 8 6 l-1 7 2 20 h-4 l-3-18 h-22 l-3 18z"/>
+      <path d="M843 197 l11-36 q1-3 5-3 l6 2 q2 1 1 3 l-5 1 -9 35z"/>
+      <!-- éléphant -->
+      <path d="M390 232 v-26 q-12-26 14-36 q40-14 74 2 q20 9 20 34 v26 h-13 v-20 h-14 v20 h-15 v-18 h-36 v18 h-14 v-20 z"/>
+      <path d="M494 184 q22 6 18 40 l-7 2 q2-26-14-32z"/>
+      <!-- rocher + lion -->
+      <path d="M560 240 q10-34 60-34 q50 0 62 34z"/>
+      <path d="M592 206 q-2-10 6-14 q2-12 14-12 q12 0 14 10 q8 2 8 10 l26 0 q10 0 12 8 l6 10 -4 1 -6-8 v1 h-74z"/>
+    </g>
+    <!-- herbes hautes -->
+    <g class="grass" stroke="#120703" stroke-width="2" fill="none" stroke-linecap="round"><path d="M0 300 q1 -12 8 -25" /><path d="M7 300 q-3 -13 0 -27" /><path d="M14 300 q-6 -10 -7 -21" /><path d="M21 300 q2 -20 -1 -41" /><path d="M28 300 q6 -15 3 -30" /><path d="M35 300 q4 -16 -4 -33" /><path d="M42 300 q1 -11 -4 -22" /><path d="M49 300 q-3 -10 4 -20" /><path d="M56 300 q0 -10 5 -20" /><path d="M63 300 q-6 -9 -3 -18" /><path d="M70 300 q0 -15 4 -30" /><path d="M77 300 q-3 -17 10 -35" /><path d="M84 300 q0 -13 -4 -27" /><path d="M91 300 q1 -21 -4 -42" /><path d="M98 300 q-6 -9 -9 -19" /><path d="M105 300 q-2 -12 -2 -25" /><path d="M112 300 q-3 -17 6 -34" /><path d="M119 300 q-3 -17 -3 -35" /><path d="M126 300 q0 -14 -2 -29" /><path d="M133 300 q-4 -13 0 -26" /><path d="M140 300 q-6 -21 0 -42" /><path d="M147 300 q3 -11 -7 -23" /><path d="M154 300 q3 -10 2 -21" /><path d="M161 300 q4 -13 10 -26" /><path d="M168 300 q6 -12 -9 -24" /><path d="M175 300 q1 -9 2 -18" /><path d="M182 300 q-5 -19 3 -38" /><path d="M189 300 q-3 -13 8 -26" /><path d="M196 300 q-4 -13 0 -26" /><path d="M203 300 q-2 -12 5 -24" /><path d="M210 300 q6 -11 10 -23" /><path d="M217 300 q-1 -13 3 -27" /><path d="M224 300 q2 -13 -4 -27" /><path d="M231 300 q4 -19 -2 -38" /><path d="M238 300 q-1 -20 2 -41" /><path d="M245 300 q1 -14 -8 -29" /><path d="M252 300 q-2 -10 10 -20" /><path d="M259 300 q4 -18 -4 -37" /><path d="M266 300 q-6 -14 2 -28" /><path d="M273 300 q3 -19 -6 -39" /><path d="M280 300 q6 -15 -2 -30" /><path d="M287 300 q4 -17 -9 -34" /><path d="M294 300 q-4 -12 10 -25" /><path d="M301 300 q1 -11 8 -23" /><path d="M308 300 q1 -12 2 -25" /><path d="M315 300 q0 -16 -4 -33" /><path d="M322 300 q6 -13 -10 -26" /><path d="M329 300 q-3 -10 -5 -20" /><path d="M336 300 q-6 -17 9 -35" /><path d="M343 300 q-2 -13 -7 -27" /><path d="M350 300 q0 -9 2 -18" /><path d="M357 300 q-3 -13 7 -27" /><path d="M364 300 q-6 -18 -4 -36" /><path d="M371 300 q-4 -20 9 -40" /><path d="M378 300 q-1 -13 7 -27" /><path d="M385 300 q6 -21 5 -42" /><path d="M392 300 q2 -17 4 -34" /><path d="M399 300 q-6 -12 -8 -24" /><path d="M406 300 q-6 -15 9 -31" /><path d="M413 300 q-5 -15 5 -31" /><path d="M420 300 q2 -18 -2 -37" /><path d="M427 300 q3 -13 -6 -27" /><path d="M434 300 q-6 -15 1 -31" /><path d="M441 300 q-5 -16 6 -32" /><path d="M448 300 q-6 -11 -1 -23" /><path d="M455 300 q-1 -12 -8 -25" /><path d="M462 300 q-5 -13 7 -27" /><path d="M469 300 q1 -13 2 -26" /><path d="M476 300 q-3 -9 -1 -19" /><path d="M483 300 q0 -10 -3 -20" /><path d="M490 300 q6 -9 5 -19" /><path d="M497 300 q0 -16 -7 -32" /><path d="M504 300 q-5 -19 -7 -38" /><path d="M511 300 q3 -13 1 -26" /><path d="M518 300 q2 -17 3 -34" /><path d="M525 300 q0 -17 4 -35" /><path d="M532 300 q-5 -19 10 -38" /><path d="M539 300 q-3 -16 10 -33" /><path d="M546 300 q-2 -20 5 -40" /><path d="M553 300 q0 -14 -7 -28" /><path d="M560 300 q6 -11 7 -22" /><path d="M567 300 q-4 -19 1 -39" /><path d="M574 300 q-4 -12 -5 -24" /><path d="M581 300 q5 -10 -6 -20" /><path d="M588 300 q-1 -15 5 -31" /><path d="M595 300 q-1 -12 -2 -24" /><path d="M602 300 q2 -19 -10 -38" /><path d="M609 300 q5 -19 -5 -38" /><path d="M616 300 q-6 -16 10 -32" /><path d="M623 300 q-2 -13 -7 -26" /><path d="M630 300 q2 -11 -7 -23" /><path d="M637 300 q1 -14 9 -29" /><path d="M644 300 q1 -15 6 -31" /><path d="M651 300 q-5 -20 6 -41" /><path d="M658 300 q-3 -18 3 -36" /><path d="M665 300 q-2 -14 1 -28" /><path d="M672 300 q-3 -19 -5 -38" /><path d="M679 300 q4 -17 -10 -35" /><path d="M686 300 q4 -12 -9 -24" /><path d="M693 300 q3 -14 0 -28" /><path d="M700 300 q2 -10 4 -21" /><path d="M707 300 q6 -9 8 -19" /><path d="M714 300 q-2 -20 6 -40" /><path d="M721 300 q6 -12 4 -25" /><path d="M728 300 q3 -13 9 -26" /><path d="M735 300 q1 -21 2 -42" /><path d="M742 300 q-4 -18 -2 -36" /><path d="M749 300 q6 -18 9 -37" /><path d="M756 300 q-1 -12 0 -25" /><path d="M763 300 q-4 -10 3 -21" /><path d="M770 300 q-5 -14 9 -28" /><path d="M777 300 q-4 -11 9 -23" /><path d="M784 300 q-4 -13 -1 -27" /><path d="M791 300 q-1 -16 -4 -32" /><path d="M798 300 q3 -9 1 -18" /><path d="M805 300 q4 -9 9 -19" /><path d="M812 300 q-5 -14 -8 -29" /><path d="M819 300 q0 -20 10 -40" /><path d="M826 300 q-4 -10 0 -20" /><path d="M833 300 q4 -13 1 -27" /><path d="M840 300 q-1 -20 -5 -41" /><path d="M847 300 q-2 -19 -10 -39" /><path d="M854 300 q3 -14 -10 -28" /><path d="M861 300 q2 -9 -8 -18" /><path d="M868 300 q6 -14 1 -28" /><path d="M875 300 q6 -13 -7 -27" /><path d="M882 300 q-4 -14 -5 -28" /><path d="M889 300 q3 -11 5 -22" /><path d="M896 300 q4 -21 8 -42" /><path d="M903 300 q-5 -19 -7 -38" /><path d="M910 300 q-4 -15 10 -31" /><path d="M917 300 q1 -18 -3 -37" /><path d="M924 300 q3 -19 -1 -39" /><path d="M931 300 q5 -10 2 -20" /><path d="M938 300 q3 -13 -3 -27" /><path d="M945 300 q1 -18 -3 -37" /><path d="M952 300 q-2 -12 1 -24" /><path d="M959 300 q-3 -16 0 -32" /><path d="M966 300 q2 -13 10 -27" /><path d="M973 300 q2 -11 4 -22" /><path d="M980 300 q6 -13 2 -26" /><path d="M987 300 q2 -15 2 -30" /><path d="M994 300 q-1 -18 -1 -37" /><path d="M1001 300 q1 -11 3 -23" /><path d="M1008 300 q3 -14 -10 -28" /><path d="M1015 300 q-2 -18 -5 -36" /><path d="M1022 300 q2 -9 4 -18" /><path d="M1029 300 q5 -14 7 -29" /><path d="M1036 300 q3 -9 1 -19" /><path d="M1043 300 q0 -16 2 -32" /><path d="M1050 300 q3 -11 -10 -23" /><path d="M1057 300 q-4 -14 6 -29" /><path d="M1064 300 q-5 -14 4 -29" /><path d="M1071 300 q4 -13 1 -27" /><path d="M1078 300 q3 -18 -1 -36" /><path d="M1085 300 q-5 -10 -2 -21" /><path d="M1092 300 q1 -16 -3 -32" /><path d="M1099 300 q4 -12 5 -24" /><path d="M1106 300 q3 -15 -8 -31" /><path d="M1113 300 q-4 -12 -3 -24" /><path d="M1120 300 q-5 -10 -1 -21" /><path d="M1127 300 q-4 -9 -9 -19" /><path d="M1134 300 q-4 -9 2 -19" /><path d="M1141 300 q6 -9 8 -19" /><path d="M1148 300 q4 -20 9 -41" /><path d="M1155 300 q2 -11 7 -23" /><path d="M1162 300 q-2 -18 -10 -37" /><path d="M1169 300 q2 -19 -3 -39" /><path d="M1176 300 q-4 -11 -7 -22" /><path d="M1183 300 q-3 -18 -9 -37" /><path d="M1190 300 q-1 -9 -8 -19" /><path d="M1197 300 q-5 -17 -2 -35" /></g>
   </svg>
 
-  <footer>Heure de Paris</footer>
-
 <script>
-  // 5 mars 2027, 6h00 heure de Paris (UTC+1 en mars, avant le passage à l'heure d'été)
   const TARGET = new Date("2027-03-05T06:00:00+01:00").getTime();
   const START  = new Date("2026-12-19T00:00:00+01:00").getTime();
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
 
+  // étoiles
+  const stars = $("stars");
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--d", (2 + Math.random() * 4) + "s");
+    s.style.animationDelay = -Math.random() * 5 + "s";
+    if (Math.random() < .15) { s.style.width = s.style.height = "3px"; }
+    stars.appendChild(s);
+  }
+
   function tick() {
-    const diff = TARGET - Date.now();
+    const now = Date.now(), diff = TARGET - now;
     if (diff <= 0) { document.body.classList.add("arrived"); return; }
     const s = Math.floor(diff / 1000);
     $("d").textContent = Math.floor(s / 86400);
     $("h").textContent = pad(Math.floor(s % 86400 / 3600));
     $("m").textContent = pad(Math.floor(s % 3600 / 60));
     $("s").textContent = pad(s % 60);
-    const pct = Math.min(100, Math.max(0, (Date.now() - START) / (TARGET - START) * 100));
-    $("bar").style.width = pct + "%";
-    setTimeout(tick, 1000 - (Date.now() % 1000));
+    const pct = Math.min(100, Math.max(0, (now - START) / (TARGET - START) * 100));
+    $("fill").style.width = pct + "%";
+    $("plane").style.left = pct + "%";
+    $("pct").textContent = pct.toFixed(1).replace(".", ",") + " %";
+    setTimeout(tick, 1000 - (now % 1000));
   }
   tick();
 </script>
